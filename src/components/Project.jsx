@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ready, cost, negotiate, evaluate } from '../game.js';
+import { ready, cost, negotiate } from '../game.js';
+import Submission, { Shots } from './Submission.jsx';
 
 export default function Project({ customer: c, state: s, save }) {
   const [msg, setMsg] = useState('');
@@ -8,10 +9,10 @@ export default function Project({ customer: c, state: s, save }) {
   if (!ready(s.topics)) return <p className="panel">Step 1 and 2: interview the customer. Find at least 3 requirements, including the problem and budget.</p>;
   if (s.done) return (
     <div className="panel"><h3>Project complete</h3><p>Satisfaction {s.result.score}%. {s.result.notes}</p>
-      <p>Simulated payment received: ₹{s.price}</p><Preview c={c} picks={picks} site={site} /></div>
+      <p>Simulated payment received: ₹{s.price}</p>{s.sub?.link && <p>Your submitted link: {s.sub.link}</p>}<Shots list={s.sub?.shots} /></div>
   );
   const edit = (patch) => save({ ...s, site: { ...site, ...patch } });
-  const toggle = (i) => save({ ...s, price: null, result: null, picks: picks.includes(i) ? picks.filter((x) => x !== i) : [...picks, i] });
+  const toggle = (i) => save({ ...s, price: null, result: null, round: 0, picks: picks.includes(i) ? picks.filter((x) => x !== i) : [...picks, i] });
   const why = s.why || '';
   function agree(e) {
     e.preventDefault();
@@ -19,13 +20,6 @@ export default function Project({ customer: c, state: s, save }) {
     const problem = !picks.length ? 'Choose at least one feature.' : why.trim().length < 30 ? 'Explain your choices in at least 30 characters.' : negotiate(c, picks, price);
     setMsg(problem);
     if (!problem) save({ ...s, price });
-  }
-  function deliver() {
-    if (site.title.trim().length < 3 || picks.some((i) => (site.text[i] || '').trim().length < 15))
-      return setMsg('Add a headline (3+ characters) and at least 15 characters for every section.');
-    const result = evaluate(c, s);
-    setMsg('');
-    save({ ...s, result, done: result.passed });
   }
   return (
     <div className="panel">
@@ -39,14 +33,15 @@ export default function Project({ customer: c, state: s, save }) {
       <form onSubmit={agree}><input name="price" type="number" placeholder="Your quote in ₹" aria-label="Your quote in rupees" /><button className="primary">Offer price</button></form>
       {s.price && <>
         <p>“Agreed at ₹{s.price}.”</p>
-        <h3>Step 5: build the website</h3>
+        <Submission customer={c} state={s} save={save} />
+        <details>
+          <summary>Optional beginner practice mode (not submitted or reviewed)</summary>
         <input value={site.title} onChange={(e) => edit({ title: e.target.value })} placeholder="Website headline" aria-label="Website headline" />
         <label className="pick">Theme colour <input type="color" value={site.color} onChange={(e) => edit({ color: e.target.value })} /></label>
         {picks.map((i) => <textarea key={i} value={site.text[i] || ''} onChange={(e) => edit({ text: { ...site.text, [i]: e.target.value } })} placeholder={`Write the content for: ${c.features[i][0]}`} aria-label={c.features[i][0]} />)}
         <Preview c={c} picks={picks} site={site} />
-        <button className="primary" onClick={deliver}>Present to customer</button>
+        </details>
       </>}
-      {s.result && <p role="status"><b>Step 6: feedback ({s.result.score}%).</b> {s.result.notes} Revise and present again.</p>}
       {msg && <p role="alert">{msg}</p>}
     </div>
   );

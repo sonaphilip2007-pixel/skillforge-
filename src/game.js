@@ -61,3 +61,25 @@ export function stats(customers, progress) {
     earnings: done.reduce((n, s) => n + s.price, 0),
   };
 }
+
+const CRITIQUE = {
+  lakshmi: 'On my phone I must find the order steps at once, in large clear text. Check that and tell me what you changed.',
+  nadia: 'My buyers use phones. Check that stock status is obvious without pinching or zooming, and tell me what you changed.',
+  seojun: 'A first-year should see when and how to join immediately. Also check photo consent. What did you change?',
+  kabir: 'Mum says check there is no home address anywhere, and make swap day easy to spot. What did you change?',
+};
+
+export function review(c, s) {
+  const sub = s.sub || {};
+  const base = evaluate(c, s);
+  const gaps = [];
+  if (!/^https:\/\/[^\s.]+\.\S+/.test(sub.link || '') && !sub.files?.length) gaps.push('Give me an https link or your project files.');
+  if (!sub.shots?.length) gaps.push('Add at least one screenshot.');
+  if (s.picks.some((i) => (sub.proof?.[i] || '').trim().length < 20)) gaps.push('Explain where and how each agreed feature appears (20+ characters each).');
+  if ((sub.why || '').trim().length < 80) gaps.push('Explain your design and development decisions (80+ characters).');
+  if (gaps.length) return { score: base.score, passed: false, notes: gaps.join(' ') };
+  if (!base.passed) return base;
+  if (!s.round) return { score: base.score, passed: false, critique: true, notes: CRITIQUE[c.id] };
+  if ((sub.changes || '').trim().length < 40) return { score: base.score, passed: false, critique: true, notes: `${CRITIQUE[c.id]} Describe your revision in 40+ characters.` };
+  return { score: base.score, passed: true, notes: 'Thank you. You answered my feedback, so I accept the project.' };
+}

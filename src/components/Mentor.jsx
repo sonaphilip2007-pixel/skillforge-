@@ -112,7 +112,7 @@ export default function Mentor({ screen, customer, state }) {
 
 function getStageLabel(screen, state) {
   if (state.done || state.result) return 'feedback & revision';
-  if (state.price) return 'building the website';
+  if (state.price) return 'Develop Your Website';
   if ((state.topics || []).length >= 3 && (state.topics || []).includes('problem') && (state.topics || []).includes('budget'))
     return 'feature choices & pricing';
   if (screen === 'customers') return 'choosing a customer';

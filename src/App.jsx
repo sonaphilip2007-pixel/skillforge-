@@ -33,7 +33,7 @@ export default function App() {
         {screen === 'chat' && <Conversation key={id} customer={customer} state={progress[id] || {}}
           save={(s) => setProgress((p) => ({ ...p, [id]: s }))}  go={setScreen} />}
       </main>
-      <Mentor key={screen} screen={screen} asked={screen === 'chat' ? progress[id]?.topics || [] : []} />
+      <Mentor screen={screen} customer={customer} state={progress[id] || {}} />
     </>
   );
 }

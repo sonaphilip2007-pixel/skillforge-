@@ -70,3 +70,7 @@ textarea{width:100%;min-height:4.5rem;font:inherit;padding:.6rem;border:2px soli
 @media(max-width:500px){form{flex-wrap:wrap}.lineup{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:380px){.mentor-panel{max-height:58vh}.mentor-options{grid-template-columns:1fr}}
 @media(max-width:600px){.submission-grid{grid-template-columns:1fr}}
+label{display:block;margin:.6rem 0}label>input:not([type=checkbox]):not([type=color]){display:block;width:100%;margin-top:.3rem}
+.pick{display:flex}.note{border-left:4px solid var(--ember);padding-left:.7rem}
+.shots{display:flex;flex-wrap:wrap;gap:.5rem}.shots img{max-width:min(200px,100%);border-radius:8px}
+summary{cursor:pointer;font-weight:600;margin:1rem 0}

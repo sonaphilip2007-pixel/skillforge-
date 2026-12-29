@@ -1,6 +1,8 @@
 # SkillForge
 A practice game for freelance website designers. Customers are scripted (not real AI). Scores and earnings are simulated. Progress stays in your browser.
 
+Students interview a fictional customer, negotiate a price, then independently develop and present a website using their own tools. The in-app website builder is optional beginner practice, not the main project submission. The current prototype can collect links and local file selections, but has no file-upload service and cannot automatically inspect a website, screenshot or ZIP; customer feedback is simulated from the project information entered.
+
 ## Publish on GitHub Pages (nothing to install)
 1. Unzip the file and open the `skillforge` folder.
 2. On github.com choose **New repository**, name it `skillforge`, make it Public, and create it.

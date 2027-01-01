@@ -12,6 +12,7 @@ main{max-width:1050px;margin:auto;padding:1rem 1rem 120px}
 .avatar{object-fit:contain;background:var(--steel);display:block;width:100%;aspect-ratio:3/4;border-radius:12px}
 .welcome{text-align:center}.welcome>p{max-width:34rem;margin:1rem auto}
 .welcome .primary{font-size:1.5rem;padding:.7rem 3.5rem}
+.welcome-preview{display:block;width:min(100%,760px);height:auto;margin:2rem auto;border-radius:12px;box-shadow:0 12px 32px #1f1b2e22}
 .lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:2rem}
 .stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
 .stats p,article{background:var(--card);padding:1rem;border-radius:12px;margin:0}
@@ -26,7 +27,6 @@ progress{width:100%;accent-color:var(--ember)}
 .log{height:60vh;overflow-y:auto;background:var(--card);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
 .log p{margin:0;max-width:80%;padding:.6rem .9rem;border-radius:12px;background:var(--steel);overflow-wrap:anywhere}
 .log b{display:block;font-size:.8rem}.log .me{align-self:flex-end;background:var(--ink);color:#fff}
-form{display:flex;gap:.5rem;margin-top:.75rem}input{flex:1;min-width:0}
 .mentor{position:fixed;z-index:5;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;pointer-events:none}
 .mentor>*{pointer-events:auto}
 .mentor-toggle{width:64px;height:64px;padding:3px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 2px 12px #1f1b2e33}

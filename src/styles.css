@@ -1,6 +1,6 @@
 :root{--ink:#1f1b2e;--paper:#f3f4fa;--card:#fff;--ember:#b81f3f;--steel:#dfe3f3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+body{min-height:100vh;margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
 h1,h2,h3,b{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 h1{font-size:clamp(3rem,12vw,7rem);margin:0;line-height:1;color:var(--ember)}
 button,input{font:inherit;border-radius:8px;border:2px solid var(--ink);padding:.6rem 1rem}
@@ -12,7 +12,6 @@ main{max-width:1050px;margin:auto;padding:1rem 1rem 120px}
 .avatar{object-fit:contain;background:var(--steel);display:block;width:100%;aspect-ratio:3/4;border-radius:12px}
 .welcome{text-align:center}.welcome>p{max-width:34rem;margin:1rem auto}
 .welcome .primary{font-size:1.5rem;padding:.7rem 3.5rem}
-.welcome-preview{display:block;width:min(100%,760px);height:auto;margin:2rem auto;border-radius:12px;box-shadow:0 12px 32px #1f1b2e22}
 .lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:2rem}
 .stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
 .stats p,article{background:var(--card);padding:1rem;border-radius:12px;margin:0}

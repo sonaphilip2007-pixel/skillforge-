@@ -10,3 +10,6 @@ Students interview a fictional customer, negotiate a price, then independently d
 4. Check the repository shows a `.github` folder. If not, choose **Add file > Create new file**, type `.github/workflows/deploy.yml` as the name, paste that file's contents, and commit.
 5. Open **Settings > Pages** and set **Source** to **GitHub Actions**.
 6. Open **Actions > Deploy to GitHub Pages > Run workflow**. A green tick means it worked, and the run shows your website link.
+
+## Replace customer portraits
+Put replacement portraits in `public/images/` and keep these filenames: `lakshmi.jpg`, `nadia.jpg`, `seojun.jpg`, and `kabir.jpg`. The app requests these exact paths; uploading images to the repository root does not make them available to the published site. Commit the changes to `main` and wait for the **Deploy to GitHub Pages** workflow to finish before checking the site again.
